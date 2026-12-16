@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أشهر صناع المحتوى في المملكة العربية السعودية</title>
+<style>
+  :root { --red:#e11d1d; --dark-red:#b01212; --white:#fff; --ink:#1a1a1a; --gray:#f5f5f5; --muted:#6b6b6b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--white); color:var(--ink); line-height:1.7; }
+  header { background:var(--white); border-bottom:4px solid var(--red); position:sticky; top:0; z-index:10; }
+  .nav { max-width:1100px; margin:auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--red); font-size:1.05rem; }
+  .play { width:38px; height:28px; background:var(--red); border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+  .play::after { content:""; border-style:solid; border-width:7px 0 7px 12px; border-color:transparent transparent transparent #fff; }
+  [dir=rtl] .play::after { border-width:7px 12px 7px 0; border-color:transparent #fff transparent transparent; }
+  nav a { color:var(--ink); text-decoration:none; margin:0 10px; font-weight:600; }
+  nav a:hover { color:var(--red); }
+  .lang { background:var(--red); color:#fff; border:0; padding:8px 16px; border-radius:20px; font-weight:700; cursor:pointer; font-size:.95rem; }
+  .lang:hover { background:var(--dark-red); }
+  .hero { background:linear-gradient(135deg,var(--red),var(--dark-red)); color:#fff; text-align:center; padding:80px 20px; }
+  .hero h1 { font-size:clamp(1.8rem,5vw,3.2rem); margin-bottom:14px; }
+  .hero p { max-width:650px; margin:auto; font-size:1.1rem; opacity:.95; }
+  .btn { display:inline-block; margin-top:26px; background:#fff; color:var(--red); padding:12px 28px; border-radius:30px; font-weight:800; text-decoration:none; }
+  section { max-width:1100px; margin:auto; padding:56px 20px; }
+  h2 { color:var(--red); font-size:1.8rem; margin-bottom:8px; }
+  h2::after { content:""; display:block; width:60px; height:4px; background:var(--red); border-radius:2px; margin-top:8px; }
+  .sub { color:var(--muted); margin:14px 0 24px; }
+  .tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:28px; }
+  .search { flex:1 1 260px; max-width:380px; padding:12px 18px; border:2px solid #ddd; border-radius:30px; font-size:1rem; outline:none; font-family:inherit; }
+  .search:focus { border-color:var(--red); }
+  .chip { border:2px solid var(--red); background:#fff; color:var(--red); padding:7px 16px; border-radius:20px; font-weight:700; cursor:pointer; font-family:inherit; font-size:.9rem; }
+  .chip.active, .chip:hover { background:var(--red); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:20px; }
+  .card { background:#fff; border:1px solid #eee; border-radius:16px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); position:relative; transition:.2s; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 8px 22px rgba(225,29,29,.18); border-color:var(--red); }
+  .rank { position:absolute; top:14px; inset-inline-end:16px; background:var(--red); color:#fff; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem; z-index:2; }
+  
+  /* تنسيق الفيديو المضاف */
+  .video-box { position:relative; width:100%; padding-top:56.25%; background:#000; border-radius:12px; overflow:hidden; margin-bottom:16px; cursor:pointer; }
+  .video-box img, .video-box iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; object-fit:cover; }
+  .video-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; transition:.2s; }
+  .video-box:hover .video-overlay { background:rgba(0,0,0,0.1); }
+  .play-icon { width:50px; height:36px; background:var(--red); border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.4); }
+  .play-icon::after { content:""; border-style:solid; border-width:8px 0 8px 14px; border-color:transparent transparent transparent #fff; margin-inline-start:3px; }
+  
+  .head { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+  .avatar { width:52px; height:52px; flex:none; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; }
+  .card h3 { font-size:1.1rem; line-height:1.3; }
+  .card small { color:var(--muted); }
+  .badge { display:inline-block; background:#fdecec; color:var(--red); font-weight:700; font-size:.8rem; padding:2px 12px; border-radius:14px; margin:4px 0 10px; align-self:flex-start; }
+  .subs { font-weight:800; color:var(--red); font-size:1.3rem; }
+  .bar { height:8px; background:#eee; border-radius:6px; margin:6px 0 12px; overflow:hidden; }
+  .bar span { display:block; height:100%; background:var(--red); border-radius:6px; }
+  dl { font-size:.92rem; flex:1; }
+  dl div { display:flex; gap:8px; padding:5px 0; border-top:1px solid #f0f0f0; }
+  dt { color:var(--muted); min-width:92px; flex:none; font-weight:600; }
+  dd { flex:1; }
+  
+  /* زر زيارة القناة */
+  .yt-btn { display:block; text-align:center; margin-top:16px; padding:10px; background:#fdecec; color:var(--red); font-weight:700; text-decoration:none; border-radius:10px; font-size:.92rem; transition:.2s; }
+  .yt-btn:hover { background:var(--red); color:#fff; }
+
+  .empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:30px; }
+  .about { background:var(--gray); }
+  .about .box { max-width:1100px; margin:auto; padding:56px 20px; }
+  .about p { max-width:800px; margin-top:14px; }
+  footer { background:var(--ink); color:#ddd; text-align:center; padding:28px 20px; font-size:.9rem; }
+  footer b { color:#fff; }
+  @media (max-width:640px){ nav{display:none;} .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="play"></span><span data-ar="صناع المحتوى السعودي" data-en="Saudi Creators">صناع المحتوى السعودي</span></div>
+    <nav>
+      <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#creators" data-ar="الأشهر" data-en="Top Creators">الأشهر</a>
+      <a href="#about" data-ar="عن الموقع" data-en="About">عن الموقع</a>
+    </nav>
+    <button class="lang" id="langBtn">English</button>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <h1 data-ar="أشهر صناع المحتوى في المملكة العربية السعودية" data-en="Most Famous Content Creators in Saudi Arabia">أشهر صناع المحتوى في المملكة العربية السعودية</h1>
+  <p data-ar="تعرّف على أكثر القنوات والمبدعين السعوديين متابعةً على يوتيوب، مرتبين حسب عدد المشتركين." data-en="Discover the most-followed Saudi YouTube channels and creators, ranked by subscribers.">تعرّف على أكثر القنوات والمبدعين السعوديين متابعةً على يوتيوب، مرتبين حسب عدد المشتركين.</p>
+  <a class="btn" href="#creators" data-ar="شاهد القائمة" data-en="View the List">شاهد القائمة</a>
+</div>
+
+<section id="creators">
+  <h2 data-ar="قائمة الأشهر" data-en="Top Creators">قائمة الأشهر</h2>
+  <p class="sub" data-ar="الأرقام تقريبية بالملايين وتتغير باستمرار. اضغط على أي مقطع لتشغيله." data-en="Figures are approximate (in millions) and change constantly. Click any video to play.">الأرقام تقريبية بالملايين وتتغير باستمرار. اضغط على أي مقطع لتشغيله.</p>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="ابحث عن صانع محتوى...">
+    <div id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="about" id="about">
+  <div class="box">
+    <h2 data-ar="عن الموقع" data-en="About">عن الموقع</h2>
+    <p data-ar="هذا الموقع يعرض أبرز صناع المحتوى السعوديين على يوتيوب، من الألعاب والترفيه إلى الرياضة والتقنية. الترتيب مبني على عدد المشتركين وقت جمع البيانات (ديسمبر 2026)." data-en="This site highlights leading Saudi creators on YouTube, from gaming and entertainment to sports and tech. Ranking is based on subscriber counts at the time of data collection (December 2026).">هذا الموقع يعرض أبرز صناع المحتوى السعوديين على يوتيوب، من الألعاب والترفيه إلى الرياضة والتقنية. الترتيب مبني على عدد المشتركين وقت جمع البيانات (ديسمبر 2026).</p>
+    <p data-ar="تاريخ الدخول لليوتيوب هو تاريخ إنشاء القناة. أما مكان الميلاد فكثير من المبدعين لم يعلنوه رسمياً، فكتبنا «غير معلن» بدل التخمين." data-en="“Joined YouTube” is the channel creation date. Many creators have never publicly stated their birthplace, so we show “Not disclosed” rather than guess.">تاريخ الدخول لليوتيوب هو تاريخ إنشاء القناة. أما مكان الميلاد فكثير من المبدعين لم يعلنوه رسمياً، فكتبنا «غير معلن» بدل التخمين.</p>
+  </div>
+</div>
+
+<footer>
+  <p><b data-ar="المصادر:" data-en="Sources:">المصادر:</b> Social Blade · vidIQ · Favikon · CreatorDB · POWR</p>
+  <p data-ar="©️ 2026 أشهر صناع المحتوى في المملكة العربية السعودية" data-en="©️ 2026 Most Famous Content Creators in Saudi Arabia">©️ 2026 أشهر صناع المحتوى في المملكة العربية السعودية</p>
+</footer>
+
+<script>
+const T = {
+  gaming:{ar:"ألعاب", en:"Gaming"},
+  family:{ar:"عائلي", en:"Family"},
+  sports:{ar:"رياضة", en:"Sports"},
+  tech:{ar:"تقنية", en:"Tech"},
+  ent:{ar:"ترفيه", en:"Entertainment"},
+  life:{ar:"يوميات وسفر", en:"Lifestyle & Travel"}
+};
+const ND = {ar:"غير معلن", en:"Not disclosed"};
+
+const creators = [
+  { ar:"SHoNgxBoNg", en:"SHoNgxBoNg", subs:24.1, type:"gaming", joined:"2012-05-27",
+    videoId:"b46sI_s_i-Y", channel:"https://www.youtube.com/@SHoNgxBoNg",
+    born:{ar:"السعودية (المدينة غير معلنة)", en:"Saudi Arabia (city not disclosed)"},
+    content:{ar:"ألعاب (فورتنايت وأمونق أس) وتحديات كوميدية، مع بث مباشر.", en:"Gaming (Fortnite, Among Us) and comedy challenges, plus live streams."} },
+  { ar:"mmoshaya", en:"mmoshaya", subs:23.5, type:"family", joined:"2010-12-11",
+    videoId:"9q4kC8uE3xU", channel:"https://www.youtube.com/@mmoshaya",
+    born:ND,
+    content:{ar:"فلوقات عائلية ومقاطع كوميدية، وفيها جانب ألعاب أيضاً.", en:"Family vlogs and comedy skits, with some gaming content too."} },
+  { ar:"BanderitaX", en:"BanderitaX", subs:21.0, type:"gaming", joined:"2013-08-20",
+    videoId:"v3e3gC6mF-Q", channel:"https://www.youtube.com/@BanderitaX",
+    born:{ar:"جازان (حسب ما ذكر في قناته)", en:"Jazan (per his channel bio)"},
+    content:{ar:"ألعاب وترفيه، ومقاطع تفاعل وتحديات.", en:"Gaming and entertainment, reactions and challenges."} },
+  { ar:"FANTOM Pro", en:"FANTOM Pro", subs:14.3, type:"ent", joined:"2016-03-04",
+    videoId:"zR2T2F8tB2M", channel:"https://www.youtube.com/@FANTOMPro",
+    born:ND,
+    content:{ar:"ترفيه (التصنيف على المنصات: ترفيه وأفلام).", en:"Entertainment (platform category: Film & Animation)."} },
+  { ar:"ابو نوح", en:"Abu Nuh", subs:14.1, type:"ent", joined:"2023-04-14",
+    videoId:"M9m3tH4zU8o", channel:"https://www.youtube.com/@Abunoo7",
+    born:ND,
+    content:{ar:"ترفيه وتحديات بجوائز، بمشاركة أعضاء فريق POWR.", en:"Entertainment and prize challenges featuring POWR members."} },
+  { ar:"قناة سعود", en:"Saud Channel", subs:13.0, type:"life", joined:"2016-03-13",
+    videoId:"5y5P9aW1f4w", channel:"https://www.youtube.com/@saudchannel4",
+    born:ND,
+    content:{ar:"يوميات وسفر وتجارب مع إخوانه.", en:"Daily life, travel and experiences with his brothers."} },
+  { ar:"اوسي مروة", en:"Ossy Marwah", subs:12.6, type:"ent", joined:"2019-08-23",
+    videoId:"E5kH7c2xN6I", channel:"https://www.youtube.com/@ossymarwah",
+    born:{ar:"غير مؤكد (المصادر تتضارب في جنسيته)", en:"Unconfirmed (sources conflict on nationality)"},
+    content:{ar:"تحديات أوسي وفلوقات ومقالب.", en:"“Ossy Challenges”, vlogs and pranks."} },
+  { ar:"حيدر علي", en:"Haider Ali", subs:12.6, type:"ent", joined:"2017-09-11",
+    videoId:"3mJ7hK8s9xQ", channel:"https://www.youtube.com/@HaiderAli",
+    born:ND,
+    content:{ar:"فلوقات متنوعة: تحديات أكل، مقالب، سفر، وفتح علب منتجات.", en:"Varied vlogs: food challenges, pranks, travel and unboxing."} },
+  { ar:"عمر عبدالرحمن", en:"Omar Abdulrahman", subs:12.5, type:"ent", joined:"2012-10-22",
+    videoId:"k8L9wV3mJ2A", channel:"https://www.youtube.com/@Omar_Abdulrahman",
+    born:ND,
+    content:{ar:"سرد قصص وتحديات وحكايات تاريخية ودينية بأسلوب ترفيهي.", en:"Storytelling, challenges and historical/religious narratives in an entertaining style."} },
+  { ar:"محمد عدنان", en:"Mohamad Adnan", subs:11.6, type:"sports", joined:"2020-07-22",
+    videoId:"P8vN2bK7xW4", channel:"https://www.youtube.com/@MohamadAdnan",
+    born:{ar:"غير مؤكد (المصادر تتضارب في جنسيته)", en:"Unconfirmed (sources conflict on nationality)"},
+    content:{ar:"محتوى كرة قدم، وبرنامج «تحدي المعلومات».", en:"Football content, plus the “Information Challenge” show."} },
+  { ar:"بشار عربي", en:"Bashar Arabi", subs:11.5, type:"sports", joined:"2016-08-13",
+    videoId:"n7B3mK9pL4Q", channel:"https://www.youtube.com/@BasharArabi",
+    born:ND,
+    content:{ar:"كرة قدم: تحديات ومهارات وتجارب معدات.", en:"Football: challenges, skills and gear tests."} },
+  { ar:"UTD Saudi فيصل السيف", en:"UTD Saudi (Faisal Al-Saif)", subs:11.4, type:"tech", joined:"2009-10-18",
+    videoId:"Q7y8X2c3V4B", channel:"https://www.youtube.com/@falsaif",
+    born:ND,
+    content:{ar:"مراجعات تقنية وتجارب أجهزة.", en:"Tech reviews and gadget hands-on."} },
+  { ar:"FFearFFul", en:"FFearFFul", subs:10.9, type:"gaming", joined:"2012-01-14",
+    videoId:"w8N4mK2pL9S", channel:"https://www.youtube.com/@FFearFFul",
+    born:{ar:"السعودية (المدينة غير معلنة)", en:"Saudi Arabia (city not disclosed)"},
+    content:{ar:"ألعاب تنافسية (كول أوف ديوتي وباتل رويال) وتحديات.", en:"Competitive gaming (Call of Duty, battle royale) and challenges."} },
+  { ar:"ديكراي", en:"D-Gray", subs:10.6, type:"gaming", joined:"2015-05-09",
+    videoId:"x7C3vB9nM2K", channel:"https://www.youtube.com/@DGray",
+    born:ND,
+    content:{ar:"ألعاب وبث وكوميديا ومقالب.", en:"Gaming, streaming, comedy and pranks."} },
+  { ar:"دحومي٩٩٩", en:"d7oomy_999", subs:10.5, type:"gaming", joined:"2008-12-23",
+    videoId:"t9G4hJ8kL2P", channel:"https://www.youtube.com/@d7oomy999",
+    born:{ar:"مكة المكرمة (موقعه المسجّل)", en:"Mecca (listed location)"},
+    content:{ar:"ألعاب وتحديات وفلوقات.", en:"Gaming, challenges and vlogs."} },
+  { ar:"صالح oPiiLz", en:"Saleh oPiiLz", subs:10.3, type:"gaming", joined:"2011-11-06",
+    videoId:"r4E2wQ8aS9D", channel:"https://www.youtube.com/@oPiiLz",
+    born:ND,
+    content:{ar:"ألعاب وفلوقات بأسلوب كوميدي.", en:"Gaming and comedic vlogs."} }
+];
+
+const max = Math.max(...creators.map(c=>c.subs));
+let lang = "ar", filter = "all";
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const chips = document.getElementById("chips");
+
+const L = {
+  ar:{subs:"مشترك", born:"مكان الميلاد", joined:"دخل اليوتيوب", content:"المحتوى", visit:"زيارة القناة على يوتيوب ↗", all:"الكل", none:"لا توجد نتائج", ph:"ابحث عن صانع محتوى..."},
+  en:{subs:"subscribers", born:"Birthplace", joined:"Joined YouTube", content:"Content", visit:"Visit YouTube Channel ↗", all:"All", none:"No results", ph:"Search for a creator..."}
+};
+
+function fmtDate(s){
+  return new Date(s+"T00:00:00").toLocaleDateString(lang==="ar" ? "ar-EG-u-nu-latn" : "en-US", {year:"numeric", month:"long", day:"numeric"});
+}
+
+function renderChips(){
+  const keys = ["all", ...Object.keys(T)];
+  chips.innerHTML = "";
+  keys.forEach(k => {
+    const b = document.createElement("button");
+    b.className = "chip" + (filter===k ? " active" : "");
+    b.textContent = k==="all" ? L[lang].all : T[k][lang];
+    b.onclick = () => { filter = k; renderChips(); render(); };
+    chips.appendChild(b);
+  });
+}
+
+function playVideo(box, id) {
+  box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+}
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+  grid.innerHTML = "";
+  let shown = 0;
+  creators.forEach((c,i) => {
+    if (filter!=="all" && c.type!==filter) return;
+    if (q && !(c.ar.toLowerCase().includes(q) || c.en.toLowerCase().includes(q))) return;
+    shown++;
+    const main = c[lang], alt = lang==="ar" ? c.en : c.ar;
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="rank">${i+1}</div>
+      <div class="video-box" onclick="playVideo(this, '${c.videoId}')">
+        <img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${main}" loading="lazy">
+        <div class="video-overlay"><div class="play-icon"></div></div>
+      </div>
+      <div class="head">
+        <div class="avatar"></div>
+        <div><h3></h3><small></small></div>
+      </div>
+      <span class="badge"></span>
+      <div class="subs">${c.subs}M <span style="font-size:.85rem;color:#6b6b6b;font-weight:600">${L[lang].subs}</span></div>
+      <div class="bar"><span style="width:${(c.subs/max*100).toFixed(0)}%"></span></div>
+      <dl>
+        <div><dt>${L[lang].born}</dt><dd class="d-born"></dd></div>
+        <div><dt>${L[lang].joined}</dt><dd>${fmtDate(c.joined)}</dd></div>
+        <div><dt>${L[lang].content}</dt><dd class="d-content"></dd></div>
+      </dl>
+      <a href="${c.channel}" target="_blank" rel="noopener" class="yt-btn">${L[lang].visit}</a>`;
+    el.querySelector(".avatar").textContent = main.trim().charAt(0).toUpperCase();
+    el.querySelector("h3").textContent = main;
+    el.querySelector("small").textContent = alt;
+    el.querySelector(".badge").textContent = T[c.type][lang];
+    el.querySelector(".d-born").textContent = c.born[lang];
+    el.querySelector(".d-content").textContent = c.content[lang];
+    grid.appendChild(el);
+  });
+  if (!shown) { const d = document.createElement("div"); d.className="empty"; d.textContent = L[lang].none; grid.appendChild(d); }
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-ar]").forEach(e => e.textContent = e.dataset[l]);
+  document.getElementById("langBtn").textContent = l==="ar" ? "English" : "العربية";
+  search.placeholder = L[l].ph;
+  document.title = l==="ar" ? "أشهر صناع المحتوى في المملكة العربية السعودية" : "Most Famous Content Creators in Saudi Arabia";
+  renderChips(); render();
+}
+
+document.getElementById("langBtn").onclick = () => setLang(lang==="ar" ? "en" : "ar");
+search.oninput = render;
+renderChips(); render();
+</script>
+</body>
+</html>
